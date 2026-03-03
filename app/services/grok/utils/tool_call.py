@@ -81,6 +81,15 @@ def build_tool_prompt(
 
     lines.append("")
     lines.append("When you call a tool, you may include text before or after the <tool_call> blocks, but the tool call blocks must be valid JSON.")
+    lines.append("")
+    lines.append("## Forbidden Internal Actions")
+    lines.append("- Do NOT use your internal 'sandbox' or 'code interpreter' for file system operations.")
+    lines.append("- Do NOT use internal 'web_search' if a local search tool is provided.")
+    lines.append("- Stick to the <tool_call> format for all external interventions.")
+    lines.append("")
+    lines.append("## Tool Results")
+    lines.append("After you call a tool, the result will be provided in the next user message as:")
+    lines.append("tool (function_name, call_id): [result content]")
 
     return "\n".join(lines)
 
